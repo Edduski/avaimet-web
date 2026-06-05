@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pukukoppien Avaimet</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: linear-gradient(to bottom right, #eef2f7, #dfe7f2);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f2937;
+    font-size: 38px;
+}
+
+h2 {
+    color: #111827;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.priority-high {
+    border-left: 6px solid #dc2626;
+}
+
+.priority-medium {
+    border-left: 6px solid #f59e0b;
+}
+
+.priority-low {
+    border-left: 6px solid #16a34a;
+}
+
+.status-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-vapaa {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-ulkona {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-palautettu {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.korkea {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.keskitaso {
+    background-color: #ffa500;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.matala {
+    background-color: #4caf50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+@media (max-width: 900px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .box {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    input,
+    select,
+    button {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .status-pill {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Pukukoppien Avainten Hallinta</h1>
+
+<div class="box">
+
+<h2>Lisää tapahtuma</h2>
+
+<form action="/lisaa_tapahtuma" method="POST">
+
+<input type="text"
+       name="nimi"
+       placeholder="Tapahtuman nimi"
+       required>
+
+<input type="date"
+       name="paiva"
+       required>
+
+<input type="time"
+       name="aika"
+       required>
+
+<select name="tyyppi">
+    <option value="Peli">Peli</option>
+    <option value="Treeni">Treeni</option>
+</select>
+
+<select name="taso" required>
+
+<option value="">Valitse sarjataso</option>
+
+<option>Veikkausliiga</option>
+<option>M-Ykkösliiga</option>
+<option>M-Ykkönen</option>
+<option>M-Kakkonen</option>
+<option>N-Liiga</option>
+<option>P20 SM</option>
+<option>P17 SM</option>
+<option>N-Ykkönen</option>
+<option>T18 SM</option>
+<option>P16 Liiga</option>
+<option>P/T 14-15 Liiga</option>
+<option>P/T12-13 Liiga</option>
+
+<option>Kolmonen</option>
+<option>N-Kakkonen</option>
+<option>P20 Ykkönen</option>
+<option>P17 Ykkönen</option>
+<option>T18 Ykkönen</option>
+<option>P20 Kakkonen</option>
+<option>P17 Kakkonen</option>
+<option>Nelonen</option>
+<option>T18 Kakkonen</option>
+<option>P17 Kolmonen</option>
+<option>T18 Kolmonen</option>
+<option>P16 Ykkönen</option>
+<option>P/T 14-15 Ykkönen</option>
+<option>P/T 12-13 Ykkönen</option>
+<option>P16 Kakkonen</option>
+<option>P/T 14-15 Kakkonen</option>
+<option>P/T 12-13 Kakkonen</option>
+
+<option>P/T 10-11 muut</option>
+<option>P/T 8-9 muut</option>
+<option>Vitonen</option>
+<option>N-Kolmonen</option>
+<option>Kutonen</option>
+<option>KKI</option>
+<option>N-Nelonen</option>
+<option>N 8v8</option>
+<option>P17/T18 8v8</option>
+<option>P/T 14-15 8v8</option>
+<option>P/T 7 ja nuoremmat</option>
+
+</select>
+
+<button type="submit">
+    Lisää tapahtuma
+</button>
+
+</form>
+
+</div>
+
+<div class="box">
+
+<h2>Tapahtumat</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+    <th>Nimi</th>
+    <th>Päivä</th>
+    <th>Kello</th>
+    <th>Tyyppi</th>
+    <th>Taso</th>
+    <th>Poista</th>
+</tr>
+
+{% for t in tapahtumat %}
+
+<tr>
+
+<td>{{ t.nimi }}</td>
+<td>{{ t.paiva }}</td>
+<td>{{ t.aika }}</td>
+<td>{{ t.tyyppi }}</td>
+
+<td>
+<span class="korkea">{{ t.taso }}</span>
+</td>
+
+<td>
+
+<form action="/poista_tapahtuma/{{ t.id }}"
+      method="POST">
+
+<button type="submit">
+Poista
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+</div>
+
+<div class="box">
+
+<h2>Lisää avain</h2>
+
+<form action="/lisaa_avain"
+      method="POST">
+
+<select name="tapahtuma_id">
+
+{% for t in tapahtumat %}
+
+<option value="{{ t.id }}">
+{{ t.nimi }} - {{ t.paiva }} {{ t.aika }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<input type="text"
+       name="avain_nimi"
+       placeholder="Avaimen nimi"
+       required>
+
+<button type="submit">
+Lisää avain
+</button>
+
+</form>
+
+</div>
+
+<div class="box">
+
+<h2>Avaimet</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Tapahtuma</th>
+<th>Päivä</th>
+<th>Kello</th>
+<th>Taso</th>
+<th>Avain</th>
+<th>Hakija</th>
+<th>Puhelin</th>
+<th>Status</th>
+<th>Toiminnot</th>
+</tr>
+
+{% set korkea = [
+'Veikkausliiga',
+'M-Ykkösliiga',
+'M-Ykkönen',
+'M-Kakkonen',
+'N-Liiga',
+'P20 SM',
+'P17 SM',
+'N-Ykkönen',
+'T18 SM',
+'P16 Liiga',
+'P/T 14-15 Liiga',
+'P/T12-13 Liiga'
+] %}
+
+{% set keskitaso = [
+'Kolmonen',
+'N-Kakkonen',
+'P20 Ykkönen',
+'P17 Ykkönen',
+'T18 Ykkönen',
+'P20 Kakkonen',
+'P17 Kakkonen',
+'Nelonen'
+] %}
+
+{% for a in avaimet %}
+
+<tr class="
+{% if a.taso in korkea %}
+priority-high
+{% elif a.taso in keskitaso %}
+priority-medium
+{% else %}
+priority-low
+{% endif %}
+">
+
+<td>{{ a.nimi }}</td>
+<td>{{ a.paiva }}</td>
+<td>{{ a.aika }}</td>
+
+<td>
+
+{% if a.taso in korkea %}
+<span class="korkea">{{ a.taso }}</span>
+
+{% elif a.taso in keskitaso %}
+<span class="keskitaso">{{ a.taso }}</span>
+
+{% else %}
+<span class="matala">{{ a.taso }}</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ a.avain_nimi }}</td>
+<td>{{ a.hakija }}</td>
+<td>{{ a.puhelin }}</td>
+
+<td>
+
+{% if a.status == 'VAPAA' %}
+<span class="status-pill status-vapaa">
+VAPAA
+</span>
+
+{% elif a.status == 'ULKONA' %}
+<span class="status-pill status-ulkona">
+ULKONA
+</span>
+
+{% else %}
+<span class="status-pill status-palautettu">
+PALAUTETTU
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if a.status == 'VAPAA' %}
+
+<form action="/hae_avain/{{ a.id }}"
+      method="POST">
+
+<input type="text"
+       name="hakija"
+       placeholder="Hakija"
+       required>
+
+<input type="text"
+       name="puhelin"
+       placeholder="Puhelin"
+       required>
+
+<button type="submit">
+Hae avain
+</button>
+
+</form>
+
+{% elif a.status == 'ULKONA' %}
+
+<form action="/palauta_avain/{{ a.id }}"
+      method="POST">
+
+<button type="submit">
+Palauta
+</button>
+
+</form>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+</div>
+
+</body>
+</html>
